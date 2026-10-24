@@ -1,1 +1,18 @@
+# dependencies & build output
+node_modules/
+dist/
+release/
+web-ext-artifacts/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+# private notes
 internal-docs/
+
+# local tooling
+.claude/settings.local.json
+.e2e-extension/
+
+# python bytecode
+__pycache__/
