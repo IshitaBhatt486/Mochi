@@ -1,9 +1,28 @@
 {
-  "name": "local-library-extension",
-  "version": "0.1.0",
+  "name": "mochi-extension",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite", "build": "tsc -b && vite build", "check": "tsc -b --pretty false", "test": "vitest run" },
-  "dependencies": { "@vitejs/plugin-react": "latest", "vite": "latest", "typescript": "latest", "react": "latest", "react-dom": "latest", "webextension-polyfill": "latest" },
-  "devDependencies": { "@types/react": "latest", "@types/react-dom": "latest", "fake-indexeddb": "latest", "vitest": "latest" }
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "check": "tsc -b --pretty false",
+    "test": "vitest run",
+    "e2e": "node scripts/e2e/screenshots.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "5.3.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "fake-indexeddb": "6.2.5",
+    "puppeteer-core": "24.43.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.3",
+    "vitest": "5.0.3"
+  }
 }

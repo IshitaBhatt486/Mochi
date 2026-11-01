@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Demo</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f6f3ee;color:#2a2622;min-height:100vh}
+  .wrap{padding:48px 64px} h1{font:400 56px/1 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px} .meta{font-size:13px;color:#857d73;margin-bottom:32px;letter-spacing:.08em;text-transform:uppercase}
+  nav{display:flex;justify-content:space-between;padding:18px 64px;border-bottom:1px solid #e3ddd3;font-size:13px} nav b{font:italic 400 20px Georgia,serif}
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);height:420px;border-radius:18px;overflow:hidden}
+  .swatches div{display:flex;align-items:flex-end;padding:18px;font:600 13px ui-monospace,monospace;color:#fff8}
+  .poster{height:520px;border-radius:6px;background:#efe6d6;padding:40px;position:relative;overflow:hidden;background-image:linear-gradient(#0000 95%,#0001 95%),linear-gradient(90deg,#0000 95%,#0001 95%);background-size:40px 40px}
+  .poster h2{font:400 120px/.88 Georgia,serif;letter-spacing:-.05em;margin:0;color:#c2462e} .poster p{position:absolute;right:40px;bottom:40px;width:260px;font-size:14px;line-height:1.6}
+  .room{height:520px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(#e9dccb 0 68%,#c9a786 68%)}
+  .arch{position:absolute;left:12%;top:12%;width:22%;height:48%;border-radius:999px 999px 0 0;background:linear-gradient(#bcd3df,#f4e6d4);box-shadow:inset 0 0 0 10px #f5ede2}
+  .sofa{position:absolute;left:42%;bottom:20%;width:44%;height:22%;border-radius:40px 40px 14px 14px;background:#7f8f6a;box-shadow:0 20px 30px #0002}
+  .sofa:before{content:'';position:absolute;left:6%;right:6%;top:-35%;height:60%;border-radius:30px;background:#93a37c}
+  .lamp{position:absolute;right:9%;top:22%;width:90px;height:60px;border-radius:90px 90px 0 0;background:#e7b45a} .lamp:after{content:'';position:absolute;left:43px;top:60px;width:4px;height:200px;background:#4b3b2c}
+  .plant{position:absolute;left:36%;bottom:20%;width:60px;height:160px;background:radial-gradient(circle at 50% 30%,#5d7a4a 0 38%,#0000 39%),radial-gradient(circle at 30% 55%,#6f8f58 0 30%,#0000 31%),radial-gradient(circle at 70% 60%,#4f6b3e 0 30%,#0000 31%)}
+  .rug{position:absolute;left:30%;bottom:4%;width:60%;height:12%;border-radius:50%;background:repeating-radial-gradient(#e9d3bd 0 8px,#d9bb9c 8px 16px)}
+  .product{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;background:#fff;border-radius:22px;padding:48px;box-shadow:0 20px 50px #0001}
+  .vase{height:440px;border-radius:16px;background:linear-gradient(#efe9e1,#e3d9cc);position:relative}
+  .vase i{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);width:170px;height:240px;border-radius:45% 45% 38% 38%/55% 55% 35% 35%;background:radial-gradient(circle at 35% 30%,#d68b6c,#a8553a 70%)}
+  .vase i:before{content:'';position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:66px;height:46px;border-radius:8px;background:#a8553a}
+  .product h3{font:400 40px Georgia,serif;margin:0 0 8px} .price{font-size:22px;margin:12px 0 24px} .buy{display:inline-block;padding:14px 26px;border-radius:999px;background:#2a2622;color:#fff;font-weight:600}
+  .chips{display:flex;gap:8px;margin-top:20px} .chips span{width:28px;height:28px;border-radius:50%}
+  .hills{height:520px;border-radius:18px;overflow:hidden}
+  .type{display:grid;grid-template-columns:1fr 1fr;gap:24px} .type div{background:#fff;border-radius:16px;padding:32px;min-height:220px}
+  .type .big{font:400 140px/1 Georgia,serif;color:#3d5a49} .type small{display:block;font-size:12px;color:#857d73;margin-bottom:10px;letter-spacing:.1em;text-transform:uppercase}
+</style></head>
+<body><nav><b>atelier</b><span>Journal · Shop · About</span></nav><div class="wrap" id="root"></div>
+<script>
+const v = new URLSearchParams(location.search).get('v') || 'palette';
+const root = document.getElementById('root');
+const views = {
+  palette: ['Desert bloom palette', 'Colour study · 05 swatches', `<div class="swatches">${['#c2462e','#e08d5c','#efc88b','#8fa58a','#3d5a49'].map(c=>`<div style="background:${c}">${c}</div>`).join('')}</div>`],
+  poster: ['Editorial poster', 'Typography · Grid', `<div class="poster"><h2>Slow<br>Living<br>Issue 12</h2><p>A study in warm reds and generous negative space. Set in a high-contrast serif on a 40px baseline grid.</p></div>`],
+  room: ['Warm minimal living room', 'Interiors · Arches & olive', `<div class="room"><div class="arch"></div><div class="lamp"></div><div class="plant"></div><div class="sofa"></div><div class="rug"></div></div>`],
+  product: ['Terracotta vase', 'Ceramics · Product page', `<div class="product"><div class="vase"><i></i></div><div><h3>Terracotta bud vase</h3><p style="color:#857d73;line-height:1.6">Hand-thrown stoneware with a raw clay foot and a soft satin glaze.</p><div class="price">€48</div><span class="buy">Add to bag</span><div class="chips"><span style="background:#a8553a"></span><span style="background:#e3d9cc"></span><span style="background:#3d5a49"></span></div></div></div>`],
+  hills: ['Dusk landscape', 'Illustration · Layered hills', `<svg class="hills" viewBox="0 0 1200 520" preserveAspectRatio="none" width="100%"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c59f"/><stop offset="1" stop-color="#f1e3d3"/></linearGradient></defs><rect width="1200" height="520" fill="url(#s)"/><circle cx="860" cy="200" r="70" fill="#f08a5d"/><path d="M0 330 C200 250 400 300 600 260 S1000 240 1200 290 V520 H0z" fill="#d9a07b"/><path d="M0 390 C250 330 450 400 700 350 S1050 340 1200 380 V520 H0z" fill="#a8715a"/><path d="M0 450 C300 410 600 470 900 430 S1100 430 1200 450 V520 H0z" fill="#5e4a42"/></svg>`],
+  type: ['Type specimen', 'Typography · Pairing', `<div class="type"><div><small>Display</small><div class="big">Aa</div></div><div><small>Text</small><p style="font:400 22px/1.5 Georgia,serif;margin:0">The quick brown fox jumps over the lazy dog. Pair a calm serif with a neutral grotesk for long reads.</p></div></div>`],
+};
+const [title, meta, body] = views[v];
+document.title = title + ' — atelier';
+root.innerHTML = `<div class="meta">${meta}</div><h1>${title}</h1><div style="height:24px"></div>${body}`;
+</script></body></html>
