@@ -6,7 +6,7 @@ export interface Timestamped { createdAt: ISODateString; updatedAt: ISODateStrin
 export interface OrderedEntity { position: number; }
 export interface Collection extends Timestamped { id: EntityId; name: string; description?: string; coverImage?: DataUrl; itemOrder: EntityId[]; }
 export interface InspirationItem extends Timestamped, OrderedEntity { id: EntityId; imageData?: DataUrl; thumbnailData?: DataUrl; sourceUrl?: string; pageTitle?: string; domain?: string; favicon?: DataUrl; collectionIds: EntityId[]; tagIds: EntityId[]; note?: string; color?: ColorValue; }
-export interface StickyNote extends Timestamped, OrderedEntity { id: EntityId; text: string; associatedItemId?: EntityId; position: number; size: { width: number; height: number }; styling?: { backgroundColor?: ColorValue; textColor?: ColorValue; rotation?: number }; }
+export interface StickyNote extends Timestamped, OrderedEntity { id: EntityId; text: string; collectionId?: EntityId; associatedItemId?: EntityId; position: number; size: { width: number; height: number }; styling?: { backgroundColor?: ColorValue; textColor?: ColorValue; rotation?: number }; }
 export interface TextCard extends Timestamped, OrderedEntity { id: EntityId; collectionId?: EntityId; text: string; typography: { fontFamily?: string; fontSize?: number; fontWeight?: number; textAlign?: 'left' | 'center' | 'right' }; styling?: { backgroundColor?: ColorValue; textColor?: ColorValue; borderColor?: ColorValue }; }
 export interface Tag extends Timestamped { id: EntityId; name: string; color?: ColorValue; }
 export interface AppSettings extends Timestamped { id: 'app-settings'; theme: 'light' | 'dark' | 'system'; lastOpenedCollectionId?: EntityId; onboardingComplete?: boolean; reduceMotion?: boolean; }
