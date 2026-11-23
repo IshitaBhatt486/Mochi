@@ -1,1 +1,45 @@
-* { box-sizing: border-box; } body { margin: 0; min-width: 320px; color: var(--color-ink); background: var(--color-canvas); font-family: var(--font-sans); } button, input, textarea, select { font: inherit; } button { border: 0; } :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; } .app-shell { min-height: 100vh; padding: 0; } .stack { display: grid; gap: var(--space-md); } .inline { display: flex; align-items: center; gap: var(--space-sm); } .muted { color: var(--color-mutedInk); } .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--color-mutedInk); } .display { margin: 0; font-size: 26px; letter-spacing: -.04em; line-height: 1.05; } .body { margin: 0; font-size: 13px; line-height: 1.5; }
+* { box-sizing: border-box; }
+html {
+  --mascot-body: #ffd3e8; --mascot-ink: #5b1d48; --mascot-cheek: #ff8cc2; --mascot-leaf: #b9eccf;
+  background: var(--color-canvas, #fff6fa);
+}
+html[data-theme="dark"] { --mascot-body: #ffc2e0; --mascot-ink: #3d0f2f; --mascot-cheek: #ff7ab6; --mascot-leaf: #9fdcbc; }
+body {
+  margin: 0; min-width: 320px; color: var(--color-ink); font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  /* Soft polka-dot paper behind everything. */
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-captureBorder) 55%, transparent) 1.2px, transparent 1.6px) 0 0 / 22px 22px,
+    var(--color-canvas);
+}
+html[data-surface="popup"] body { width: var(--popup-width); min-height: var(--popup-min-height); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; }
+:focus-visible { outline: 2.5px solid var(--color-focus); outline-offset: 2px; }
+.app-shell { min-height: 100vh; padding: 0; }
+html[data-surface="popup"] .app-shell { min-height: var(--popup-min-height); }
+.stack { display: grid; gap: var(--space-md); }
+.inline { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+.muted { color: var(--color-mutedInk); }
+.eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--color-mutedInk); }
+.display { margin: 0; font: 900 32px/1.05 var(--font-sans); letter-spacing: -.02em; }
+.body { margin: 0; font-size: 13px; line-height: 1.55; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+::selection { background: color-mix(in srgb, var(--color-accent) 55%, transparent); }
+kbd { display: inline-block; padding: 1px 6px; border: 1.5px solid var(--color-border); border-bottom-width: 3px; border-radius: 7px; background: var(--color-surfaceRaised); font: 800 10.5px var(--font-sans); color: var(--color-ink); }
+.segmented { display: inline-flex; padding: 4px; gap: 3px; border-radius: 999px; background: var(--color-captureSurface); }
+.segmented button { padding: 6px 14px; border-radius: 999px; background: transparent; color: var(--color-mutedInk); font-weight: 800; text-transform: capitalize; transition: background var(--duration-hover), color var(--duration-hover), transform var(--duration-hover) var(--easing-standard); }
+.segmented button:hover { color: var(--color-ink); }
+.segmented button.is-on { background: var(--color-surfaceRaised); color: var(--color-accentInk); box-shadow: var(--shadow-subtle); }
+[data-theme="dark"] .segmented button.is-on { color: var(--color-focus); }
+.file-button { position: relative; overflow: hidden; }
+.file-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.mascot { flex: none; display: block; overflow: visible; }
+.mascot-sprout { transform-origin: 32px 13px; }
+.sparkle { color: var(--color-accent); font-style: normal; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--color-captureBorder); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-3deg); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes pop-in { 0% { opacity: 0; transform: translateY(10px) scale(.94); } 100% { opacity: 1; transform: none; } }

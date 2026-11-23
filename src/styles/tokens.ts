@@ -1,5 +1,40 @@
+import type { CSSProperties } from 'react';
 import { appConfig } from '../config/appConfig';
+
+const px = (value: number) => `${value}px`;
+const prefixed = (prefix: string, values: Record<string, string | number>, unit: (value: never) => string = String) =>
+  Object.fromEntries(Object.entries(values).map(([key, value]) => [`--${prefix}-${key}`, unit(value as never)]));
+
 export const createDesignTokens = (theme: 'light' | 'dark' = 'light') => {
   const colors = theme === 'dark' ? appConfig.darkColors : appConfig.lightColors;
-  return { ...Object.fromEntries(Object.entries(colors).map(([key, value]) => [`--color-${key}`, value])), ...Object.fromEntries(Object.entries(appConfig.spacingScale).map(([key, value]) => [`--space-${key}`, `${value}px`])), ...Object.fromEntries(Object.entries(appConfig.borderRadius).map(([key, value]) => [`--radius-${key}`, `${value}px`])), '--font-sans': appConfig.typographyScale.fontFamily, '--shadow-subtle': appConfig.shadowPresets.subtle, '--shadow-raised': appConfig.shadowPresets.raised, '--shadow-button': appConfig.shadowPresets.button, '--duration-base': `${appConfig.animationDuration}ms`, '--duration-hover': `${appConfig.hoverAnimationDuration}ms`, '--easing-standard': appConfig.animationEasing, '--button-depth': `${appConfig.buttonDepth}px`, '--grid-gap': `${appConfig.gridGap}px`, '--grid-columns': String(appConfig.interface.gridColumns.standard), '--popup-min-height': `${appConfig.popup.minHeight}px`, '--collection-sidebar-width': `${appConfig.interface.collectionListWidth}px`, '--collection-sidebar-compact-width': `${appConfig.interface.compactCollectionListWidth}px`, '--item-hover-scale': String(appConfig.interface.itemHoverScale), '--drag-opacity': String(appConfig.interface.dragOpacity), '--z-modal': String(appConfig.zIndex.modal) } as React.CSSProperties;
+  const columns = appConfig.interface.gridColumns;
+  const fullPage = appConfig.interface.fullPageGridColumns;
+  return {
+    ...prefixed('color', colors),
+    ...prefixed('space', appConfig.spacingScale, px),
+    ...prefixed('radius', appConfig.borderRadius, px),
+    '--font-sans': appConfig.typographyScale.fontFamily,
+    '--shadow-subtle': theme === 'dark' ? '0 2px 8px rgba(0, 0, 0, 0.3)' : appConfig.shadowPresets.subtle,
+    '--shadow-raised': theme === 'dark' ? '0 16px 36px -10px rgba(0, 0, 0, 0.6)' : appConfig.shadowPresets.raised,
+    '--shadow-button': theme === 'dark' ? '0 4px 0 #a8447a' : appConfig.shadowPresets.button,
+    '--duration-base': `${appConfig.animationDuration}ms`,
+    '--duration-hover': `${appConfig.hoverAnimationDuration}ms`,
+    '--easing-standard': appConfig.animationEasing,
+    '--button-depth': px(appConfig.buttonDepth),
+    '--grid-gap': px(appConfig.gridGap),
+    '--grid-columns-compact': String(columns.compact),
+    '--grid-columns-standard': String(columns.standard),
+    '--grid-columns-wide': String(columns.wide),
+    '--page-grid-columns-compact': String(fullPage.compact),
+    '--page-grid-columns-standard': String(fullPage.standard),
+    '--page-grid-columns-wide': String(fullPage.wide),
+    '--popup-width': px(appConfig.popup.width),
+    '--popup-min-height': px(appConfig.popup.minHeight),
+    '--collection-sidebar-width': px(appConfig.interface.collectionListWidth),
+    '--collection-sidebar-compact-width': px(appConfig.interface.compactCollectionListWidth),
+    '--item-hover-scale': String(appConfig.interface.itemHoverScale),
+    '--drag-opacity': String(appConfig.interface.dragOpacity),
+    '--z-modal': String(appConfig.zIndex.modal),
+    '--z-toast': String(appConfig.zIndex.toast),
+  } as CSSProperties;
 };
