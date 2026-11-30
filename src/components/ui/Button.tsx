@@ -1,4 +1,12 @@
-import type { ButtonHTMLAttributes, PropsWithChildren } from 'react';
+import type { ButtonHTMLAttributes, PropsWithChildren, Ref } from 'react';
 import './ui.css';
-export function Button({ children, className = '', ...props }: PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement>>) { return <button className={`button ${className}`} {...props}>{children}</button>; }
-export function IconButton({ label, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) { return <button className="icon-button" aria-label={label} title={label} {...props} />; }
+
+type ButtonProps = PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement>> & { ref?: Ref<HTMLButtonElement> };
+
+export function Button({ children, className = '', type = 'button', ...props }: ButtonProps) {
+  return <button type={type} className={`button ${className}`} {...props}>{children}</button>;
+}
+
+export function IconButton({ label, className = '', type = 'button', ...props }: ButtonProps & { label: string }) {
+  return <button type={type} className={`icon-button ${className}`} aria-label={label} title={label} {...props} />;
+}
