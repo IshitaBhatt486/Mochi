@@ -1,2 +1,7 @@
-import { memo, useEffect, useState } from 'react';
-export const LazyImage=memo(function LazyImage({thumbnail,full,alt}:{thumbnail?:string;full?:string;alt:string}){const[src,setSrc]=useState(thumbnail??full);useEffect(()=>{let active=true;if(full&&full!==thumbnail){const image=new Image();image.src=full;void image.decode?.().catch(()=>undefined).finally(()=>{if(active)setSrc(full)})}return()=>{active=false}},[thumbnail,full]);return <img loading="lazy" decoding="async" src={src} alt={alt}/>});
+import { memo, useState } from 'react';
+
+/** Lazy-loaded image that fades in once decoded. Grid cards pass the small thumbnail; the detail view uses the full image. */
+export const LazyImage = memo(function LazyImage({ src, alt }: { src?: string; alt: string }) {
+  const [loaded, setLoaded] = useState(false);
+  return <img className={`lazy-image ${loaded ? 'is-loaded' : ''}`} loading="lazy" decoding="async" src={src} alt={alt} onLoad={() => setLoaded(true)} />;
+});

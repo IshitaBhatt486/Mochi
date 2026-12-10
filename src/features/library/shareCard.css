@@ -1,1 +1,25 @@
-.share-editor{position:absolute;inset:0;z-index:30;background:var(--color-canvas);padding:var(--space-lg);animation:detail-in var(--duration-base) var(--easing-standard);overflow:auto}.share-editor header{display:flex;justify-content:space-between;border-bottom:1px solid var(--color-border);padding-bottom:var(--space-md)}.share-editor header button{border:0;background:transparent;color:var(--color-accentInk)}.share-editor main{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:var(--space-xl);padding-top:var(--space-lg)}.share-preview{margin:auto;width:min(100%,420px);aspect-ratio:4/5;display:flex;flex-direction:column;gap:10px}.share-preview[data-layout="square"]{aspect-ratio:1}.share-preview[data-layout="landscape"]{aspect-ratio:16/9}.share-preview img{min-height:0;flex:1;width:100%;object-fit:cover}.share-preview p{margin:0;font-family:Georgia,serif}.share-preview small{font-size:10px}.share-editor aside{display:grid;align-content:start;gap:12px}.share-editor label{display:grid;gap:5px;font-size:11px;color:var(--color-mutedInk)}.share-editor input,.share-editor select,.share-editor textarea{border:1px solid var(--color-border);padding:7px;background:var(--color-surfaceRaised)}.share-editor textarea{min-height:60px}@media(max-width:600px){.share-editor main{grid-template-columns:1fr}}
+.share-editor { position: fixed; inset: 0; z-index: 30; overflow: auto; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-captureBorder) 55%, transparent) 1.2px, transparent 1.6px) 0 0 / 22px 22px, var(--color-canvas); padding: var(--space-md) var(--space-lg) var(--space-xl); animation: pop-in var(--duration-base) var(--easing-standard); }
+.share-editor > header strong { font-weight: 900; font-size: 15px; }
+.share-editor main { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: var(--space-xl); padding-top: var(--space-lg); max-width: 1000px; margin: 0 auto; }
+.share-preview { margin: 0 auto; width: min(100%, 420px); aspect-ratio: 4 / 5; display: flex; flex-direction: column; gap: 10px; border-radius: var(--radius-medium); box-shadow: var(--shadow-raised); }
+.share-preview[data-layout="square"] { aspect-ratio: 1; }
+.share-preview[data-layout="landscape"] { aspect-ratio: 16 / 9; }
+.share-image { flex: 1; min-height: 0; display: flex; }
+.share-image img { width: 100%; height: 100%; border-radius: 10px; }
+.share-preview p { margin: 0; font-family: var(--font-sans); font-weight: 800; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.share-preview small { font-size: 11px; font-weight: 700; opacity: .65; }
+.share-editor aside { display: grid; align-content: start; gap: 14px; padding: var(--space-md); border-radius: var(--radius-large); background: var(--color-surfaceRaised); border: 2px solid var(--color-border); }
+.share-editor aside > label, .share-row label { display: grid; gap: 6px; font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--color-mutedInk); }
+.share-editor .segmented { display: flex; }
+.share-editor .segmented button { flex: 1; padding: 5px 8px; font-size: 11.5px; letter-spacing: 0; }
+.share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.share-editor select, .share-editor textarea { padding: 8px 11px; border: 2px solid var(--color-border); border-radius: var(--radius-small); background: var(--color-surfaceRaised); color: var(--color-ink); font-size: 12.5px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.share-editor textarea { min-height: 64px; resize: vertical; }
+.swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.swatches button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--color-border); transition: transform var(--duration-hover) var(--easing-standard); }
+.swatches button:hover { transform: scale(1.12); }
+.swatches button.is-on { box-shadow: 0 0 0 3px var(--color-surfaceRaised), 0 0 0 5px var(--color-focus); }
+.share-editor label.checkbox { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--color-ink); }
+.share-editor label.checkbox input { accent-color: var(--color-focus); width: 16px; height: 16px; }
+.share-actions { display: flex; gap: 8px; padding-top: var(--space-sm); border-top: 2px dashed var(--color-border); }
+@media (max-width: 640px) { .share-editor { padding-inline: var(--space-md); } .share-editor main { grid-template-columns: 1fr; } }

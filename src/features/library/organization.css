@@ -1,1 +1,25 @@
-.tag-slicer{display:flex;justify-content:space-between;gap:var(--space-sm);padding:var(--space-sm) 0}.tag-slicer>div{display:flex;gap:6px;flex-wrap:wrap}.tag-slicer button,.tag-slicer select{border:1px solid var(--color-captureBorder);border-radius:999px;background:var(--color-surfaceRaised);padding:5px 9px;font-size:10px;color:var(--color-accentInk)}.tag-slicer button.active{background:var(--color-accent)}.tag-create input{width:86px;border:0;border-bottom:1px solid var(--color-border);background:transparent;font-size:10px}.organization-strip{display:flex;gap:var(--space-sm);overflow:auto;padding-bottom:var(--space-sm)}.text-card,.sticky-note{position:relative;flex:0 0 150px;min-height:84px;padding:12px;border:1px solid var(--color-captureBorder);box-shadow:var(--shadow-subtle)}.text-card{background:var(--color-surface);border-radius:6px}.sticky-note{background:var(--color-captureSurface);transform:rotate(-1deg);border-radius:2px}.text-card textarea,.sticky-note textarea{width:100%;height:58px;border:0;resize:none;background:transparent;font:400 14px Georgia,serif;color:var(--color-ink);outline:0}.text-card button{position:absolute;right:4px;top:4px;background:transparent;color:var(--color-mutedInk)}
+.organization-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding: var(--space-xs) 0 var(--space-md); }
+.tag-slicer { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.tag-slicer button, .tag-slicer select { height: 30px; border: 2px solid var(--color-border); border-radius: 999px; background: var(--color-surfaceRaised); padding: 0 12px; font-size: 12px; font-weight: 800; color: var(--color-ink); transition: background var(--duration-hover), border-color var(--duration-hover), transform var(--duration-hover) var(--easing-standard); }
+.tag-slicer button:hover { border-color: var(--color-lavenderInk); transform: translateY(-2px); }
+.tag-slicer button.active { background: var(--color-lavender); border-color: var(--color-lavenderInk); color: var(--color-lavenderInk); }
+.tag-slicer button.clear { border: 0; background: transparent; color: var(--color-mutedInk); text-decoration: underline wavy; text-underline-offset: 3px; }
+.tag-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--color-mutedInk); margin: 0; }
+.tag-hint svg { width: 14px; height: 14px; }
+.organization-actions { display: flex; gap: 4px; flex: none; }
+.ghost-button { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px; border-radius: 999px; background: transparent; color: var(--color-mutedInk); font-size: 12px; font-weight: 800; transition: background var(--duration-hover), color var(--duration-hover), transform var(--duration-hover) var(--easing-standard); }
+.ghost-button svg { width: 15px; height: 15px; stroke-width: 2.2; }
+.ghost-button:hover, .ghost-button.is-active { background: var(--color-captureSurface); color: var(--color-accentInk); transform: translateY(-1px); }
+[data-theme="dark"] .ghost-button:hover, [data-theme="dark"] .ghost-button.is-active { color: var(--color-focus); }
+.tag-manager { display: grid; gap: var(--space-sm); margin-bottom: var(--space-md); padding: var(--space-md); border: 2px solid var(--color-border); border-radius: var(--radius-medium); background: var(--color-surfaceRaised); box-shadow: var(--shadow-subtle); animation: pop-in var(--duration-base) var(--easing-standard); }
+.tag-create { display: flex; gap: 8px; }
+.tag-create input, .tag-row input { flex: 1; min-width: 0; height: 34px; padding: 0 13px; border: 2px solid var(--color-border); border-radius: 999px; background: var(--color-surfaceRaised); font-size: 12.5px; font-weight: 700; color: var(--color-ink); }
+.tag-create input:focus, .tag-row input:focus { outline: 0; border-color: var(--color-focus); }
+.tag-create button { padding: 0 16px; border-radius: 999px; background: var(--color-accent); color: var(--color-accentInk); font-size: 12px; font-weight: 900; box-shadow: 0 3px 0 var(--color-accentDeep); }
+.tag-create button:disabled { opacity: .5; cursor: not-allowed; }
+.tag-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.tag-row { display: flex; gap: 4px; }
+.tag-row button { display: grid; place-items: center; width: 34px; border-radius: 999px; background: transparent; color: var(--color-mutedInk); }
+.tag-row button:hover { background: var(--color-danger); color: #fff; }
+.tag-row svg { width: 14px; height: 14px; }
+[data-surface="popup"] .ghost-button { padding: 0 8px; }
