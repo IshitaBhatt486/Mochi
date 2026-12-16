@@ -1,0 +1,24 @@
+.settings { max-width: 760px; margin: 0 auto; padding: var(--space-xxl) var(--space-lg); display: grid; gap: var(--space-md); }
+.settings-header { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md); }
+.settings-header .mascot { animation: bob 2.8s ease-in-out infinite; }
+.settings-section { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-lg); align-items: center; padding: var(--space-lg); background: var(--color-surfaceRaised); border: 2px solid var(--color-border); border-radius: var(--radius-large); box-shadow: var(--shadow-subtle); animation: pop-in 400ms var(--easing-standard) both; }
+.settings-section:nth-of-type(2) { animation-delay: 50ms; }
+.settings-section:nth-of-type(3) { animation-delay: 100ms; }
+.settings-section:nth-of-type(4) { animation-delay: 150ms; }
+.settings-section:nth-of-type(5) { animation-delay: 200ms; }
+.settings-section h2 { margin: 0 0 4px; font-size: 16px; font-weight: 900; }
+.settings-section p { margin: 0; color: var(--color-mutedInk); font-weight: 600; line-height: 1.5; max-width: 420px; }
+.settings-section:has(.stats), .settings-section:has(.shortcuts) { grid-template-columns: 1fr; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-sm); margin: 0; }
+.stats div { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-medium); background: var(--color-captureSurface); }
+.stats div:nth-child(2) { background: var(--color-lavender); }
+.stats div:nth-child(3) { background: var(--color-mint); }
+.stats div:nth-child(4) { background: var(--color-butter); }
+.stats dt { font-size: 11px; font-weight: 800; color: var(--color-mutedInk); }
+.stats dd { margin: 2px 0 0; font: 900 26px var(--font-sans); }
+.shortcuts { display: grid; gap: 8px; margin: 0; }
+.shortcuts div { display: flex; gap: var(--space-md); align-items: center; }
+.shortcuts dt { min-width: 110px; }
+.shortcuts dd { margin: 0; color: var(--color-mutedInk); font-weight: 600; }
+.danger-zone { border-color: color-mix(in srgb, var(--color-danger) 35%, var(--color-border)); border-style: dashed; }
+@media (max-width: 640px) { .settings-section { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
