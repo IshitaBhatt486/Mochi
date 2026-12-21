@@ -1,17 +1,25 @@
 {
   "manifest_version": 3,
-  "name": "Local Library",
-  "version": "0.1.0",
-  "description": "A private, local-first collection workspace.",
-  "action": { "default_title": "Local Library", "default_popup": "src/entrypoints/popup/index.html" },
+  "name": "Mochi",
+  "version": "0.2.0",
+  "description": "Capture parts of web pages into private, local-only collections.",
+  "action": {
+    "default_title": "Mochi",
+    "default_popup": "src/entrypoints/popup/index.html",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png" }
+  },
   "options_ui": { "page": "src/entrypoints/options/index.html", "open_in_tab": true },
   "background": {
     "scripts": ["assets/background.js"],
     "service_worker": "assets/background.js",
     "type": "module"
   },
-  "browser_specific_settings": { "gecko": { "id": "local-library@example.invalid" } },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+L" }, "description": "Open Mochi" },
+    "start-capture": { "suggested_key": { "default": "Alt+Shift+N" }, "description": "Capture part of the current page" }
+  },
+  "browser_specific_settings": { "gecko": { "id": "local-library@example.invalid", "strict_min_version": "121.0" } },
   "permissions": ["storage", "activeTab", "scripting", "contextMenus"],
   "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'none'" },
-  "icons": { "16": "icons/icon-16.svg", "48": "icons/icon-48.svg", "128": "icons/icon-128.svg" }
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }
 }

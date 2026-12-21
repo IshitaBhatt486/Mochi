@@ -4,7 +4,7 @@ Push-Location $root
 npm.cmd run build
 $output = Join-Path $root "release"
 New-Item -ItemType Directory -Force -Path $output | Out-Null
-$archive = Join-Path $output "local-library-$Channel.zip"
+$archive = Join-Path $output "mochi-$Channel.zip"
 if (Test-Path $archive) { Remove-Item -LiteralPath $archive }
 Compress-Archive -Path "dist\*" -DestinationPath $archive
 Pop-Location
