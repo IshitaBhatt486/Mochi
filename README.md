@@ -5,7 +5,8 @@
   </picture>
 </p>
 
-# Mochi
+# <img src="docs/art/icon-mascot.gif" width="56" align="center" alt=""> Mochi
+<!-- stats:start --><!-- stats:end -->
 
 A private, local-first browser extension for capturing and organizing visual inspiration — think a personal Pinterest board that never leaves your browser. There is no backend, account, analytics or remote transfer: captures live in the browser's IndexedDB.
 
@@ -94,3 +95,13 @@ React 19, TypeScript, Vite, Manifest V3 (service worker on Chrome, event page on
 | `storage` | Local storage for the extension. |
 
 No host permissions are requested; the extension cannot read pages you don't explicitly capture. See [docs/CHROME_WEB_STORE_REVIEW.md](docs/CHROME_WEB_STORE_REVIEW.md).
+
+## In numbers
+
+7 IndexedDB stores · 3 ways to capture · 12 automated tests passing · 4 permissions · 0 host permissions · 0 network requests to a backend
+
+The formulas are explained in [the maths](docs/math.md).
+
+## Licence
+
+Open source under the [MIT Licence](LICENSE).

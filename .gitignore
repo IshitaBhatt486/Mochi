@@ -16,3 +16,21 @@ internal-docs/
 
 # python bytecode
 __pycache__/
+
+# Local notes, art-builder scripts and scratch files
+context.md
+scripts/art/
+scripts/art/banner.py
+scripts/art/doodles.py
+scripts/art/icon.py
+scripts/art/inkkit.py
+scripts/art/render-icons.mjs
+
+# Internal notes
+CONTEXT.md
+notes.md
+notes.txt
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/
